@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #166534;
+  --color-accent: #84cc16;
+  --color-earth: #8b6340;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: #fafaf7;
+  color: #1a1a1a;
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.opacity-0 { opacity: 0; }
+
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f0fdf0; }
+::-webkit-scrollbar-thumb { background: #16a34a; border-radius: 3px; }
+
+/* ─── Hero Video-Like Background Animations ─── */
+@keyframes kenBurns {
+  0%   { transform: scale(1)    translateX(0)    translateY(0); }
+  33%  { transform: scale(1.08) translateX(-1%)  translateY(-1%); }
+  66%  { transform: scale(1.05) translateX(1%)   translateY(0.5%); }
+  100% { transform: scale(1)    translateX(0)    translateY(0); }
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0px) rotate(0deg);   opacity: 0.6; }
+  50%  { transform: translateY(-30px) rotate(180deg); opacity: 1;   }
+  100% { transform: translateY(-60px) rotate(360deg); opacity: 0;   }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.9); opacity: 0.8; }
+  50%  { transform: scale(1.05); opacity: 0.4; }
+  100% { transform: scale(0.9); opacity: 0.8; }
+}
+
+@keyframes sway {
+  0%,100% { transform: rotate(-5deg) translateY(0); }
+  50%      { transform: rotate(5deg)  translateY(-10px); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-15px); }
+}
+
+@keyframes shimmer {
+  0%   { opacity: 0.3; }
+  50%  { opacity: 0.8; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes logoPulse {
+  0%,100% { filter: drop-shadow(0 0 20px rgba(132,204,22,0.4)); }
+  50%      { filter: drop-shadow(0 0 40px rgba(132,204,22,0.8)); }
+}
+
+.hero-bg-animate {
+  animation: kenBurns 18s ease-in-out infinite;
+}
+
+.hero-gradient-animate {
+  background-size: 300% 300%;
+  animation: gradientShift 10s ease infinite;
+}
+
+.particle {
+  animation: floatUp linear infinite;
+}
+
+.logo-glow {
+  animation: logoPulse 3s ease-in-out infinite;
+}
+
+/* ─── Product Card blur background ─── */
+.product-card-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--product-img);
+  background-size: cover;
+  background-position: center;
+  filter: blur(12px) brightness(0.4) saturate(1.5);
+  transform: scale(1.1);
+  transition: filter 0.4s ease, transform 0.4s ease;
+  z-index: 0;
+}
+
+.product-card-bg:hover::before {
+  filter: blur(8px) brightness(0.5) saturate(1.8);
+  transform: scale(1.15);
+}
