@@ -79,8 +79,8 @@ const Home: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-green-950/95 via-green-950/80 to-green-900/60" />
           <div className="absolute inset-0 bg-gradient-to-t from-green-950/90 via-transparent to-green-950/40" />
           {/* Animated colour blobs */}
-          <div className="absolute top-1/4 left-1/3 w-96 h-96 rounded-full bg-lime-500/10 blur-3xl" style={{animation:'float 8s ease-in-out infinite'}} />
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-green-400/10 blur-3xl" style={{animation:'float 10s ease-in-out infinite 2s'}} />
+          <div className="absolute top-1/4 left-1/3 w-96 h-96 rounded-full bg-lime-500/10 blur-3xl" style={{ animation: 'float 8s ease-in-out infinite' }} />
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-green-400/10 blur-3xl" style={{ animation: 'float 10s ease-in-out infinite 2s' }} />
         </div>
 
         {/* ── Floating Particles ── */}
@@ -164,15 +164,15 @@ const Home: React.FC = () => {
 
             {/* RIGHT — Company Logo + Animated Ring */}
             <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
-              <div className="relative flex items-center justify-center">
+              <div className="relative flex items-center justify-center -translate-x-10 -translate-y-8">
                 {/* Outer pulsing ring */}
-                <div className="absolute w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full border-2 border-lime-400/20" style={{animation:'pulse-ring 3s ease-in-out infinite'}} />
+                <div className="absolute w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full border-2 border-lime-400/20" style={{ animation: 'pulse-ring 3s ease-in-out infinite' }} />
                 {/* Middle ring */}
-                <div className="absolute w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full border border-lime-400/30" style={{animation:'pulse-ring 3s ease-in-out infinite 0.5s'}} />
+                <div className="absolute w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full border border-lime-400/30" style={{ animation: 'pulse-ring 3s ease-in-out infinite 0.5s' }} />
                 {/* Inner glowing circle */}
                 <div className="absolute w-52 h-52 sm:w-60 sm:h-60 md:w-72 md:h-72 rounded-full bg-gradient-to-br from-green-800/60 to-green-900/80 backdrop-blur-xl border border-white/10 shadow-2xl" />
                 {/* Orbiting leaf dots */}
-                {[0,60,120,180,240,300].map((deg, i) => (
+                {[0, 60, 120, 180, 240, 300].map((deg, i) => (
                   <div
                     key={i}
                     className="absolute w-3 h-3 rounded-full bg-lime-400/70"
@@ -201,9 +201,9 @@ const Home: React.FC = () => {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               {[
                 { icon: '🌾', val: '500+', label: 'Satisfied Farmers' },
-                { icon: '🚚', val: '50+',  label: 'Distributors' },
-                { icon: '🏆', val: '10+',  label: 'Years Experience' },
-                { icon: '🧪', val: '14+',  label: 'Hero Products' },
+                { icon: '🚚', val: '50+', label: 'Distributors' },
+                { icon: '🏆', val: '10+', label: 'Years Experience' },
+                { icon: '🧪', val: '14+', label: 'Hero Products' },
               ].map(s => (
                 <div key={s.label} className="flex items-center justify-center gap-2">
                   <span className="text-lg">{s.icon}</span>
@@ -287,8 +287,8 @@ const Home: React.FC = () => {
             <div className="animate-on-scroll relative">
               <div className="rounded-2xl overflow-hidden shadow-2xl">
                 <img src="https://www.sattvakrushirasayan.com/_next/static/media/why_choose_us.f80ef1e4.jpg"
-                     alt="Farming with passion"
-                     className="w-full h-[480px] object-cover" />
+                  alt="Farming with passion"
+                  className="w-full h-[480px] object-cover" />
               </div>
               <div className="absolute -bottom-6 -left-6 bg-green-700 text-white p-6 rounded-2xl shadow-xl">
                 <div className="font-display text-3xl font-bold">10+</div>
